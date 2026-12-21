@@ -1,4 +1,4 @@
-from re import findall as F
-from os import listdir as L
-f=L('/input')[0]
-open('/output/'+f[:-2]+'out','w').write(str(sum(map(int,F(r'took=(\d+)ms',open('/input/'+f).read())))))
+from re import*
+from os import listdir
+f=listdir('/input')[0]
+print(sum(map(int,findall(r'took=(\d+)ms',open('/input/'+f).read()))),file=open(f'/output/{f[:-2]}out','w'))
